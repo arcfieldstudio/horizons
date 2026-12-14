@@ -1,9 +1,35 @@
 {
-  "stand": "2026-12-14",
+  "stand": "2026-12-15",
   "atlas": {
     "url": "https://arcfield.studio/benchmark/",
-    "modelle": 43,
+    "modelle": 50,
     "benchmarks": 19,
-    "scores": 158
-  }
+    "scores": 170
+  },
+  "neueste_releases": [
+    {
+      "name": "GPT-6.3 Astra",
+      "modell_id": "gpt-6-3-astra",
+      "datum": "2026-12-11",
+      "org": "OpenAI",
+      "highlights": [
+        "Terminal-Bench 4.1 67,3 %",
+        "Terminal-Bench-Science 0.1 78,9 %",
+        "FrontierCode-AA 2.0 48,4 % · AA Intelligence Index v5.0.2 64,0"
+      ],
+      "quelle": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    {
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "modell_id": "deepseek-v4-1-flash-1214",
+      "datum": "2026-12-14",
+      "org": "DeepSeek",
+      "highlights": [
+        "Terminal-Bench 4.1 61,1 (Claude-Code-Harness)",
+        "Terminal-Bench Science 0.1 46,5",
+        "OSWorld V2.1 83,3 (offizielles Offline-Subset, 82 Tasks)"
+      ],
+      "quelle": "https://api-docs.deepseek.com/updates/#deepseek-v41-flash-1214-update"
+    }
+  ]
 }

@@ -24,6 +24,17 @@
     .hub-card--planned h3 { color: var(--ink-2); }
     .hub-card--planned p { color: var(--ink-3); }
     .hub-planned-note { max-width: 68ch; margin: 1rem 0 0; color: var(--ink-2); }
+    .latest-releases { margin: 0 0 1.5rem; padding: 1.3rem; border: 1px solid var(--line-strong); border-left: 3px solid var(--accent); background: var(--surface); }
+    .latest-releases .mono { display: block; margin-bottom: .35rem; font: 600 .72rem var(--mono); letter-spacing: .06em; color: var(--accent); }
+    .latest-releases h3 { margin: 0 0 .35rem; font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.3; color: var(--ink); }
+    .latest-releases-note { margin: 0 0 1rem; color: var(--ink-2); font-size: .92rem; }
+    .latest-releases-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.25rem; }
+    .release-head { margin: 0; color: var(--ink); }
+    .release-head strong { font-weight: 650; }
+    .release-meta { color: var(--ink-2); }
+    .release-scores { margin: .45rem 0 .65rem; padding-left: 1.1rem; display: grid; gap: .15rem; color: var(--ink-2); font-size: .95rem; }
+    .release-link { margin: 0; }
+    .latest-releases a { font-weight: 620; color: var(--ink); text-underline-offset: .2em; }
     @media (max-width: 767px) {
     }
   </style>
@@ -81,7 +92,32 @@
             </div>
           </li>
         </ol>
-        <aside class="instrument"><div><span class="mono">DATEN · INSTRUMENT</span> <a href="https://arcfield.studio/benchmark/">Benchmark-Atlas ↗</a></div><span data-stats>43 Modelle · 19 Benchmarks · 158 Scores</span> <span>ArchBench 66,7 / 100 (Pilot, n=1)</span></aside>
+        <aside class="instrument"><div><span class="mono">DATEN · INSTRUMENT</span> <a href="https://arcfield.studio/benchmark/">Benchmark-Atlas ↗</a></div><span data-stats>50 Modelle · 19 Benchmarks · 170 Scores</span> <span>ArchBench 66,7 / 100 (Pilot, n=1)</span></aside>
+        <section class="latest-releases" aria-labelledby="neueste-releases-title">
+          <span class="mono">DATEN · NEUESTE RELEASES</span>
+          <h3 id="neueste-releases-title">Neueste Releases</h3>
+          <p class="latest-releases-note"><span class="living-meta">Zuletzt geprüft: <time datetime="2026-12-14">14. Dezember 2026</time></span></p>
+          <ul class="latest-releases-list">
+            <li>
+              <p class="release-head"><strong>GPT-6.3 Astra</strong> <span class="release-meta">· OpenAI · <time datetime="2026-12-11">11. Dezember 2026</time></span></p>
+              <ul class="release-scores">
+                <li>Terminal-Bench 4.1 67,3 %</li>
+                <li>Terminal-Bench-Science 0.1 78,9 %</li>
+                <li>FrontierCode-AA 2.0 48,4 % · AA Intelligence Index v5.0.2 64,0</li>
+              </ul>
+              <p class="release-link"><a href="https://arcfield.studio/benchmark/">Im Atlas ansehen</a></p>
+            </li>
+            <li>
+              <p class="release-head"><strong>DeepSeek-V4.1-Flash-1214</strong> <span class="release-meta">· DeepSeek · <time datetime="2026-12-14">14. Dezember 2026</time></span></p>
+              <ul class="release-scores">
+                <li>Terminal-Bench 4.1 61,1 (Claude-Code-Harness)</li>
+                <li>Terminal-Bench Science 0.1 46,5</li>
+                <li>OSWorld V2.1 83,3 (offizielles Offline-Subset, 82 Tasks)</li>
+              </ul>
+              <p class="release-link"><a href="https://arcfield.studio/benchmark/">Im Atlas ansehen</a></p>
+            </li>
+          </ul>
+        </section>
       </section>
 
       <section class="hub-cluster" aria-labelledby="cluster-agenten">

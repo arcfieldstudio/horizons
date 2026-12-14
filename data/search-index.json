@@ -230,11 +230,11 @@
       "domain": "arcfield.studio",
       "title_de": "Benchmark-Atlas",
       "title_en": "Benchmark Atlas",
-      "desc_de": "Modelle und Messwerte nach Benchmark vergleichen.",
-      "desc_en": "Compare models and scores by benchmark.",
+      "desc_de": "50 Modelle · 19 Benchmarks · 170 Scores: Modelle und Messwerte nach Benchmark vergleichen.",
+      "desc_en": "50 models · 19 benchmarks · 170 scores: Compare models and scores by benchmark.",
       "url_de": "https://arcfield.studio/benchmark/",
       "url_en": "https://arcfield.studio/benchmark/",
-      "keywords": ["benchmark", "atlas", "eval", "modelle", "scores", "instrument", "daten", "horizons"]
+      "keywords": ["benchmark", "atlas", "eval", "modelle", "scores", "instrument", "daten", "horizons", "gpt-6.3", "astra", "deepseek", "1214"]
     },
     {
       "id": "normwerk-home",
