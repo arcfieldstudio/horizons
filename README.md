@@ -1,12 +1,10 @@
 # Factual Horizons
 
-Bilingual static article site for `horizons.arcfield.studio`, built with plain HTML, CSS and JavaScript.
+Bilingual static article site for `arcfield.studio/horizons`, built with plain HTML, CSS and JavaScript.
 
 ## Deployment
 
-The public GitHub repository is `arcfieldstudio/factual-horizons`. GitHub Pages publishes the repository root from `main`; `CNAME` declares `horizons.arcfield.studio`.
-
-At Name.com, add a CNAME record with host `horizons` and answer `arcfieldstudio.github.io`. Keep the root domain and existing mail records unchanged. GitHub Pages can issue HTTPS after the DNS record resolves.
+The public GitHub repository is `arcfieldstudio/factual-horizons` (renamed to `horizons` on GitHub). The site is served under `https://arcfield.studio/horizons/`; there is no `CNAME` file and no separate subdomain.
 
 ## Content
 
