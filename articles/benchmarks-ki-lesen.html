@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KI-Benchmarks richtig lesen — Factual Horizons</title>
+  <meta name="description" content="Warum eine Prozentzahl in einem Leaderboard keine Fähigkeit an sich ist: drei Benchmark-Familien, Verzerrungsquellen und eine Checkliste zum kritischen Lesen.">
+  <link rel="canonical" href="https://horizons.arcfield.studio/articles/benchmarks-ki-lesen.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="KI-Benchmarks richtig lesen: Warum eine Prozentzahl keine Fähigkeit ist">
+  <meta property="og:description" content="Drei Benchmark-Familien beantworten drei verschiedene Fragen. Wie Leaderboards kritisch zu lesen sind.">
+  <meta property="og:url" content="https://horizons.arcfield.studio/articles/benchmarks-ki-lesen.html">
+  <meta name="color-scheme" content="light dark">
+  <script src="../theme.js"></script>
+  <link rel="preload" href="../assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../assets/survey-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="../instrument.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+<div class="nw-af-strip">
+<a class="nw-af-brand" href="https://arcfield.studio/"><img src="../assets/arcfield-logo.svg" width="22" height="22" alt="" aria-hidden="true"><span class="nw-af-brand-text"><span>HORIZONS</span><span>JOURNAL</span></span></a>
+<nav class="nw-af-nav" aria-label="Main navigation"><a href="https://arcfield.studio/">Overview</a><a href="https://arcfield.studio/tools/" class="nw-hide-s">Tools</a><a href="https://arcfield.studio/works/" class="nw-hide-s">Projects</a><a href="https://horizons.arcfield.studio/" aria-current="page">Horizons</a></nav>
+<span class="nw-af-tools"><button type="button" class="nw-af-search" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><button type="button" class="nw-af-search" data-search-open aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button><select class="nw-af-lang" aria-label="Choose language"><option value="en">English</option><option value="de">Deutsch</option></select></span>
+</div>
+
+
+  <main id="main" class="article-wrap">
+    <div class="article-sheet">
+      <header class="article-header">
+        <div class="story-meta">
+          <span class="wb-pill">Analyse</span>
+          <span class="wb-pill status-badge status-badge--reviewed">Geprüft</span>
+          <time datetime="2026-12">Dezember 2026</time>
+          <span class="living-meta">Zuletzt geprüft: <time datetime="2026-12-14">14. Dezember 2026</time></span>
+        </div>
+        <h1>KI-Benchmarks richtig lesen: Warum eine Prozentzahl keine Fähigkeit ist</h1>
+        <p class="standfirst">Ein Benchmark-Ergebnis ist kein Urteil über Intelligenz im Ganzen, sondern das Ergebnis eines Experiments: bestimmte Aufgaben, Prompts, Auswertungsregeln, eine endliche Stichprobe und oft ein ganzes System aus Modell, Werkzeugen und Einstellungen.</p>
+      </header>
+
+      <div class="article-layout">
+      <article class="article-body">
+        <h2>Einleitung: Warum Benchmark-Zahlen täuschen</h2>
+        <p>Kaum ein Feld berichtet lieber in Prozent als die KI-Forschung. Ein Modell erreicht einen Wert auf einem Test, ein anderes liegt wenige Punkte darüber – und schon entsteht der Eindruck einer allgemein messbaren Fähigkeit. Diese Lesart ist bequem, aber wissenschaftlich irreführend. Ein Benchmark-Ergebnis ist kein Urteil über Intelligenz im Ganzen, sondern das Ergebnis eines Experiments: bestimmte Aufgaben, Prompts, Auswertungsregeln, eine endliche Stichprobe und oft ein ganzes System aus Modell, Werkzeugen und Einstellungen.</p>
+        <p>Wer die Zahl ohne diese Bedingungen liest, verwechselt Präzision mit Aussagekraft. Sie mag exakt berechnet sein und trotzdem das Falsche messen oder mit der nächsten Zahl nicht vergleichbar sein. Weil Benchmarks in Modellkarten und Presseberichten verwendet werden, lohnt ein nüchterner Blick auf ihre Konstruktion.</p>
+
+        <h2>1. Drei Benchmark-Familien, drei verschiedene Fragen</h2>
+        <p><strong>Klassische LLM-Benchmarks</strong> prüfen vor allem Wissen und Mustererkennung unter standardisierten Bedingungen. MMLU umfasst in der Originalarbeit 57 Aufgaben, etwa zu Mathematik, Geschichte, Informatik und Recht, und ist als Multiple-Choice-Test angelegt [1]. Ein hoher Wert zeigt, dass ein Modell Fragen in diesem Format häufig korrekt beantwortet. Er zeigt nicht ohne Weiteres, dass es im offenen Dialog zuverlässig antwortet oder Unsicherheit richtig einschätzt. Die Autoren beschrieben bereits ungleiche Stärken je nach Fach und Schwierigkeiten, eigenes Fehlverhalten zu erkennen [1].</p>
+        <p><strong>Coding- und Agenten-Benchmarks</strong> verlangen, dass ein System eine Aufgabe in einer Umgebung ausführt. <a href="ki-agenten-alignment.html">SWE-bench</a> besteht aus 2.294 Softwareproblemen aus echten GitHub-Issues und Pull Requests in zwölf populären Python-Repositories; gefordert ist, eine Codebasis so zu ändern, dass die zugehörigen Tests bestehen [5]. Gemessen wird also nicht nur Codegenerierung, sondern Verstehen, Suche, Bearbeitung und Prüfen. Entsprechend hängt das Ergebnis vom Gesamtsystem ab: Werkzeuge, Retrieval und Schleifen gehören zur Messung dazu, nicht nur das Basismodell.</p>
+        <p><strong>ARC-AGI und ARC-AGI-2</strong> verfolgen eine andere Idee. Die Aufgaben sind Input-Output-Beispiele in einem Gitterformat; das System soll die Regel aus wenigen Beispielen erschließen. Die ARC-AGI-2-Arbeit beschreibt dies als Test abstrakter Problemlösung mit neuen, kuratierten Aufgaben [2]. Die offizielle Seite nennt 1.000 öffentliche Trainingsaufgaben sowie je 120 Aufgaben in einem öffentlichen, einem semi-privaten und einem privaten Evaluationsset; die Evaluationsaufgaben seien mit menschlichen Testpersonen kalibriert worden [3]. Gemessen wird regelbasierte Verallgemeinerung in einem engen Format – nicht Gesprächsqualität oder Weltwissen.</p>
+        <p>„Benchmarkleistung“ ist somit kein einheitliches Merkmal. Jede Familie beantwortet eine andere Frage, und ein Fortschritt in der einen muss kein Fortschritt in der anderen bedeuten.</p>
+
+        <h2>2. Vier Quellen der Verzerrung</h2>
+        <p><strong>Kontamination.</strong> Wenn Testaufgaben oder Lösungen schon in Trainingsdaten vorkommen, misst der Benchmark teils Wiedererkennen statt Lösen. Sainz und Kollegen bezeichnen Training auf dem Testsplit als besonders schwere Form und betonen, das Ausmaß sei schwer zu ermitteln, die Leistung werde aber überschätzt [8]. Bei SWE-bench ist das Risiko strukturell naheliegend, weil die Aufgaben aus öffentlichen GitHub-Repositories stammen; die Dokumentation zu SWE-bench Verified verweist selbst darauf, dass große, auf Internetdaten trainierte Modelle auf den Aufgaben voraussichtlich kontaminiert seien [7]. Ein Vorsprung kann also bedeuten, die Aufgabe besser zu lösen – oder sie schon einmal gesehen zu haben.</p>
+        <p><strong>Overfitting auf den Test.</strong> Auch ohne direkte Kontamination lässt sich ein Benchmark optimieren, etwa durch wiederholte Auswahl von Prompts oder Systemvarianten anhand derselben Testdaten. Dann steigt der Wert, ohne dass die allgemeine Fähigkeit im selben Maß steigt. Private oder semi-private Sets sind die übliche Gegenmaßnahme: Sie bleiben verborgen und dienen der finalen Auswertung. Entscheidend ist aber, wer Zugang hatte, wie oft ausgewertet wurde und ob das private Set mit dem öffentlichen vergleichbar ist.</p>
+        <p><strong>Prompting-Effekte.</strong> Sclar und Kollegen zeigten, dass schon kleine, bedeutungserhaltende Änderungen der Prompt-Formatierung zu erheblichen Leistungsunterschieden führen können; berichtet werden Unterschiede von bis zu 76 Genauigkeitspunkten bei LLaMA-2-13B unter den untersuchten Bedingungen [9]. Das muss kein aktueller Wert heutiger Systeme sein – der methodische Befund bleibt: Ein einzelner Prompt ist eine willkürliche Messbedingung. Wer mit fixiertem, ungünstigem Format vergleicht, misst zum Teil Formatpassung statt Fähigkeit.</p>
+        <p><strong>Varianz.</strong> Jede Benchmarkzahl ist eine Schätzung aus einer endlichen Stichprobe. Miller argumentiert, Evaluationen als Experimente zu behandeln und Fehlerbalken sowie Stichprobengröße ernst zu nehmen, statt kleine Punktedifferenzen zu überinterpretieren [10]. Das gilt besonders für kleine Sets: Bei 120 Aufgaben verändert schon eine Handvoll Aufgaben die Prozentzahl spürbar. Leaderboards ohne Streuung, Wiederholungen oder Konfidenzintervalle laden dazu ein, Zufall als Rangfolge zu lesen.</p>
+
+        <h2>3. Leaderboards kritisch lesen</h2>
+        <p>Zuerst zählt die <strong>Methodik</strong>: Welche Aufgabenversion, welche Prompts, welche Temperatur, wie viele Versuche – und waren Werkzeuge erlaubt? Bei SWE-bench Verified unterscheidet die offizielle Seite die volle Systemliste von einer engeren „Bash-only“-Basis, in der verschiedene Sprachmodelle mit demselben Minimalagenten laufen [6]. Das ist gute Praxis: Ohne einheitliches Gerüst vergleicht man Systeme, nicht Modelle.</p>
+        <p>Zweitens die <strong>Datenherkunft und Aufgabenqualität</strong>. Für SWE-bench Verified prüften 93 erfahrene Python-Entwicklerinnen und -Entwickler die Aufgaben; 500 Probleme blieben übrig, weil Beschreibungen klar und Tests fair sein sollten. Dokumentiert wird, dass 38,3 Prozent der geprüften Samples wegen unterspezifizierter Problemstellungen und 61,1 Prozent wegen möglicherweise unfairer Tests auffielen [7]. Nachträgliches Filtern ist kein Skandal, sondern Forschungspraxis – es zeigt aber, warum „der Benchmark“ nicht gleich „der Benchmark“ ist.</p>
+        <p>Drittens: <strong>öffentlich oder privat?</strong> Öffentliche Aufgaben sind transparent, aber anfällig für Anpassung. Private Sets schützen vor direktem Nachtrainieren, lassen sich von außen aber schwerer prüfen. ARC-AGI-2 trennt sauber: öffentlich, semi-privat (begrenzter Zugang etwa über APIs) und privat (kein Drittzugang) [3]. Diese Transparenz über den Zugangsstatus ist wertvoller als jeder Einzelwert.</p>
+        <p>Viertens: <strong>Reproduzierbarkeit.</strong> Code, Datenversionen, Auswertungsvorschriften und Rohdaten sollten offenliegen, sodass andere nachrechnen können. HELM ist mit dem Anspruch ganzheitlicher, reproduzierbarer Evaluation angetreten [11]. Fehlen diese Angaben, ist ein Wert zunächst Behauptung, kein nachvollziehbares Ergebnis.</p>
+
+        <h2>Was ein guter Benchmark leisten müsste – Checkliste</h2>
+        <ul>
+          <li><strong>Klare Zielgröße:</strong> Es steht dabei, welche Fähigkeit gemessen wird – und welche nicht.</li>
+          <li><strong>Dokumentierte Herkunft:</strong> Quelle, Auswahl und Ausschlusskriterien sind nachvollziehbar.</li>
+          <li><strong>Saubere Trennung:</strong> Trainings-, Entwicklungs- und Testsets sind getrennt; Zugangsrechte zu privaten Sets sind benannt.</li>
+          <li><strong>Kontaminationsprüfung:</strong> Überschneidungen mit Trainingsdaten werden geprüft und berichtet.</li>
+          <li><strong>Qualitätskontrolle:</strong> Unklare Aufgaben werden erkannt, zum Beispiel durch menschliche Validierung [6][7].</li>
+          <li><strong>Einheitliches Protokoll:</strong> Prompts, Werkzeuge, Versuche und Auswertung sind gleich – oder Unterschiede werden ausgewiesen.</li>
+          <li><strong>System benennen:</strong> Bei Agenten ist klar, ob Modell, Gerüst oder beides getestet wurde [6].</li>
+          <li><strong>Streuung berichten:</strong> Stichprobengröße, Wiederholungen und Fehlerbalken gehören zur Zahl [10].</li>
+          <li><strong>Effizienz mitmessen:</strong> Kosten und Ressourcen sind Teil des Ergebnisses – ARC-AGI-2 führt dazu ausdrücklich eine Effizienzbetrachtung ein [3].</li>
+          <li><strong>Offenlegung:</strong> Code und Rohdaten ermöglichen Nachrechnung, statt Glauben zu verlangen.</li>
+        </ul>
+
+        <h2>Fazit</h2>
+        <p>Benchmarks sind unverzichtbar – als Laborinstrumente, nicht als Intelligenzbescheide. Ihre Zahlen sagen etwas über Leistung unter beschriebenen Bedingungen, und oft viel über das Messinstrument selbst. Wer Leaderboards liest, sollte zuerst das Protokoll lesen: Aufgabe, Herkunft, Kontamination, Prompt, System, Stichprobe, Streuung. Erst dann verdienen Prozentwerte Vertrauen.</p>
+        <p>Eine Zahl, die diese Fragen nicht beantwortet, ist nicht falsch – aber sie ist noch keine Evidenz. Konkrete aktuelle Platzierungen einzelner Modelle werden hier bewusst nicht genannt: Sie wären zum Zeitpunkt der Veröffentlichung anhand der Primärquellen erneut zu prüfen (<strong>nicht belegt / zu prüfen</strong>).</p>
+
+        <aside class="related-articles">
+          <h2>Weiterlesen</h2>
+          <p><a href="ki-agenten-alignment.html">Agenten, Coding-Assistenten und die Tempo-Debatte</a>: Wie Werkzeugschleifen und Agentensysteme arbeiten – und warum ihre Ergebnisse vom Gerüst abhängen.</p>
+          <p><a href="wenn-benchmarks-verfallen.html">Wenn Benchmarks verfallen</a>: Warum ein Standardwert seine Aussagekraft verlieren kann, wenn Tests auch funktional korrekte Lösungen zurückweisen und Modelle auf Aufgaben und Lösungen aus öffentlichen Repositories trainiert worden waren.</p>
+        </aside>
+
+        <aside class="instrument"><div><span class="mono">DATEN · INSTRUMENT</span> <a href="https://arcfield.studio/benchmark/">Benchmark-Atlas ↗</a></div><span data-stats></span></aside>
+
+        <h2>Quellen</h2>
+        <ol>
+          <li>Hendrycks u. a., <em>Measuring Massive Multitask Language Understanding</em>. <a href="https://arxiv.org/abs/2009.03300" rel="noopener noreferrer">https://arxiv.org/abs/2009.03300</a></li>
+          <li>Chollet u. a., <em>ARC-AGI-2</em>. <a href="https://arxiv.org/abs/2505.11831" rel="noopener noreferrer">https://arxiv.org/abs/2505.11831</a></li>
+          <li>ARC Prize, <em>ARC-AGI-2</em> (offizielle Doku). <a href="https://arcprize.org/arc-agi/2" rel="noopener noreferrer">https://arcprize.org/arc-agi/2</a></li>
+          <li>ARC Prize, <em>arcprize/ARC-AGI-2</em> (GitHub). <a href="https://github.com/arcprize/ARC-AGI-2" rel="noopener noreferrer">https://github.com/arcprize/ARC-AGI-2</a></li>
+          <li>Jimenez u. a., <em>SWE-bench</em>. <a href="https://arxiv.org/abs/2310.06770" rel="noopener noreferrer">https://arxiv.org/abs/2310.06770</a></li>
+          <li>SWE-bench Team, <em>SWE-bench Verified</em>. <a href="https://www.swebench.com/verified.html" rel="noopener noreferrer">https://www.swebench.com/verified.html</a></li>
+          <li>OpenAI, <em>Introducing SWE-bench Verified</em>. <a href="https://openai.com/index/introducing-swe-bench-verified/" rel="noopener noreferrer">https://openai.com/index/introducing-swe-bench-verified/</a></li>
+          <li>Sainz u. a., <em>NLP Evaluation in trouble</em> (Kontamination). <a href="https://arxiv.org/abs/2310.18018" rel="noopener noreferrer">https://arxiv.org/abs/2310.18018</a></li>
+          <li>Sclar u. a., <em>Sensitivity to Spurious Features in Prompt Design</em>. <a href="https://arxiv.org/abs/2310.11324" rel="noopener noreferrer">https://arxiv.org/abs/2310.11324</a></li>
+          <li>Miller, <em>Adding Error Bars to Evals</em>. <a href="https://arxiv.org/abs/2411.00640" rel="noopener noreferrer">https://arxiv.org/abs/2411.00640</a></li>
+          <li>Stanford CRFM, <em>HELM</em>. <a href="https://crfm.stanford.edu/helm/" rel="noopener noreferrer">https://crfm.stanford.edu/helm/</a></li>
+        </ol>
+
+        <p class="source-note">Stand: Dezember 2026.</p>
+        <a class="back-link" href="../index.html?lang=de#beitraege">← Zur Beitragsübersicht</a>
+      </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wb-footer">
+    <div class="wrap wb-footer-inner">
+      <div class="wb-footer-status">HORIZONS.ARCFIELD.STUDIO · EVIDENZBASIERTE BEITRÄGE · DE / EN</div>
+      <nav class="wb-footer-links" aria-label="Rechtliches und Netzwerk">
+        <a href="../index.html?lang=de">Alle Beiträge</a>
+        <a href="https://arcfield.studio/">Arcfield Studio</a>
+        <a href="https://arcfield.studio/impressum.html">Impressum</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../search.js" data-search-index="../data/search-index.json" defer></script>
+<script src="../language.js"></script></body>
+</html>

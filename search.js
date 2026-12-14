@@ -233,7 +233,7 @@
   function ensureIndex() {
     if (items || loading) return;
     loading = true;
-    fetch(indexUrl, { cache: 'default' })
+    fetch(indexUrl, { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
         items = Array.isArray(data && data.items) ? data.items : [];

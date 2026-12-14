@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenten, Coding-Assistenten und die Tempo-Debatte — Factual Horizons</title>
+  <meta name="description" content="Was zu KI-Agenten, Coding-Assistenten und Werkzeug-Schnittstellen belegt ist — und wo Tempo- und Sicherheitswarnungen von Spekulation getrennt werden müssen.">
+  <link rel="canonical" href="https://horizons.arcfield.studio/articles/ki-agenten-alignment.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Agenten, Coding-Assistenten und die Tempo-Debatte: Was belegt ist – und was nicht">
+  <meta property="og:description" content="Belegte Fähigkeiten, Tempo- und Sicherheitsdebatte und praktische Hinweise für Entwicklerinnen und Entwickler.">
+  <meta property="og:url" content="https://horizons.arcfield.studio/articles/ki-agenten-alignment.html">
+  <meta name="color-scheme" content="light dark">
+  <script src="../theme.js"></script>
+  <link rel="preload" href="../assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../assets/survey-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+<div class="nw-af-strip">
+<a class="nw-af-brand" href="https://arcfield.studio/"><img src="../assets/arcfield-logo.svg" width="22" height="22" alt="" aria-hidden="true"><span class="nw-af-brand-text"><span>HORIZONS</span><span>JOURNAL</span></span></a>
+<nav class="nw-af-nav" aria-label="Main navigation"><a href="https://arcfield.studio/">Overview</a><a href="https://arcfield.studio/tools/" class="nw-hide-s">Tools</a><a href="https://arcfield.studio/works/" class="nw-hide-s">Projects</a><a href="https://horizons.arcfield.studio/" aria-current="page">Horizons</a></nav>
+<span class="nw-af-tools"><button type="button" class="nw-af-search" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><button type="button" class="nw-af-search" data-search-open aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button><select class="nw-af-lang" aria-label="Choose language"><option value="en">English</option><option value="de">Deutsch</option></select></span>
+</div>
+
+
+  <main id="main" class="article-wrap">
+    <div class="article-sheet">
+      <header class="article-header">
+        <div class="story-meta">
+          <span class="wb-pill">Analyse</span>
+          <span class="wb-pill status-badge status-badge--reviewed">Geprüft</span>
+          <time datetime="2026-12">Dezember 2026</time>
+          <span class="living-meta">Zuletzt geprüft: <time datetime="2026-12-14">14. Dezember 2026</time></span>
+        </div>
+        <h1>Agenten, Coding-Assistenten und die Tempo-Debatte: Was belegt ist – und was nicht</h1>
+        <p class="standfirst">Dieser Beitrag trennt dokumentierte Fähigkeiten, die öffentliche Debatte über Tempo und Sicherheit sowie praktische Folgen für Entwicklerinnen und Entwickler.</p>
+      </header>
+
+      <div class="article-layout">
+      <article class="article-body">
+        <h2>Einleitung</h2>
+        <p>Aus einem Chatfenster, das Text erzeugt, sind Werkzeuge geworden, die Dateien lesen, suchen, Code ändern, Tests aufrufen und in mehreren Schritten auf ein Ziel hinarbeiten. Zugleich wächst die Distanz zwischen dem Belegbaren und Behauptungen über die nahe Zukunft.</p>
+        <p>Dieser Beitrag trennt dokumentierte Fähigkeiten, die öffentliche Debatte über Tempo und Sicherheit sowie praktische Folgen für Entwicklerinnen und Entwickler. Maßstab sind Primärquellen: Anbieter-Dokumentationen, Konferenzpapiere und Originaltexte. Unbelegte Gerüchte über nicht angekündigte Modelle oder Daten werden nicht als Fakten behandelt.</p>
+
+        <h2>Was belegt ist</h2>
+        <p><strong>Vom Antworten zum Handeln in Schleifen.</strong> Das Muster vieler Agentensysteme ist wissenschaftlich älter als die aktuellen Produkte. Das ReAct-Papier (Yao et al., ICLR 2023) beschreibt, wie ein Sprachmodell Begründungsschritte und Aktionen verschränkt: Das Modell plant, ruft ein externes Werkzeug oder eine Umgebung auf, beobachtet das Ergebnis und passt den nächsten Schritt an. Die Autoren zeigen den Ansatz an Fragenbeantwortung, Faktenprüfung und interaktiven Benchmarks und berichten über höhere Erfolgsraten als bei reinen Imitations- oder Verstärkungsverfahren in zwei Umgebungen.</p>
+        <p><strong>Standardisierte Werkzeuganbindung.</strong> Am 25. November 2024 stellte Anthropic das Model Context Protocol (MCP) vor: einen offenen Standard für gesicherte, bidirektionale Verbindungen zwischen KI-Assistenten, Datenquellen und Werkzeugen. Entwickler stellen Daten über MCP-Server bereit; Anwendungen verbinden sich als Clients. Ziel war, statt vieler einzelner Integrationen ein gemeinsames Protokoll zu verwenden. OpenAI ging am 11. März 2025 einen ähnlichen, aber plattformeigenen Weg: Die Einführung der Responses API, eingebauter Werkzeuge für Websuche, Dateisuche und Computerbenutzung sowie des Agents SDK mit Übergaben zwischen Agenten, Guardrails und Tracing. Beide Anbieter beschreiben Agenten damit weniger als ein einzelnes Modell denn als System aus Modell, Werkzeugen, Zustand und Ausführungsschleife.</p>
+        <p><strong>Coding ist messbar – aber abhängig vom Gerüst.</strong> SWE-bench (Jimenez et al., ICLR 2024) prüft, ob Modelle echte GitHub-Probleme aus 12 Python-Repositories bearbeiten können. In der ursprünglichen Auswertung löste das beste Modell, Claude 2, lediglich 1,96 % der Aufgaben. Das dokumentiert den Ausgangspunkt: Verstehen mehrerer Dateien, Ausführen von Code und mehrschrittiges Begründen sind deutlich schwerer als klassische Codegenerierung. Die menschlich geprüfte Teilmenge SWE-bench Verified umfasst 500 Instanzen; ihre Leaderboards nennen ausdrücklich Systeme von einfachen Agentenschleifen bis zu Mehrfach- und Prüfsystemen. <a href="benchmarks-ki-lesen.html">Prozentwerte</a> sind ohne Werkzeuge und Bewertungsregeln kaum vergleichbar.</p>
+        <p><strong>Auch die Grenzen sind dokumentiert.</strong> OpenAI berichtete 2025 für sein Computerbenutzungs-Modell eine Erfolgsrate von 38,1 % auf OSWorld und schloss daraus selbst, dass es für Betriebssystemaufgaben „noch nicht hoch zuverlässig“ sei; menschliche Aufsicht werde empfohlen. Das ist ein nützlicher Kontrast zu pauschalen Autonomieversprechen: Browser- und Büroaufgaben können funktionieren, während lange, fehleranfällige Abläufe mit Seiteneffekten weiterhin Aufsicht, Bestätigungen und Rückfallwege verlangen.</p>
+
+        <h2>Debatte: Tempo &amp; Sicherheit</h2>
+        <h3>Warnungen mit Originalbelegen</h3>
+        <p>Geoffrey Hinton sagte im Dezember 2024 gegenüber BBC Radio 4, die Wahrscheinlichkeit, dass KI innerhalb von drei Jahrzehnten zum Aussterben der Menschheit führe, liege bei „10% to 20%“. Auf die Nachfrage, ob er seine frühere Einschätzung verändert habe, antwortete er: „Not really, 10% to 20%“. Zur Kontrollfrage erklärte er: „… we've never had to deal with things more intelligent than ourselves before.“ Er forderte staatliche Regulierung und sagte: „The only thing that can force those big companies to do more research on safety is government regulation.“ Das ist eine persönliche Risikoabschätzung eines führenden Forschers, kein gemessener Wahrscheinlichkeitswert.</p>
+        <p>Dario Amodei beschreibt in seinem Essay <em>The Adolescence of Technology</em> (Januar 2026) ein hypothetisches „mächtiges“ KI-System als „country of geniuses in a datacenter“. Er hält einen solchen Fortschritt möglicherweise für in 1–2 Jahren erreichbar, betont aber ausdrücklich: „Nothing here is intended to communicate certainty or even likelihood.“ Zugleich schreibt er, Risiken ließen sich überwinden: „I believe if we act decisively and carefully, the risks can be overcome—I would even say our odds are good.“ Amodei verweist auf schwer vorhersehbare Verhaltensweisen im Training und plädiert für eng begrenzte, evidenzbasierte Eingriffe statt pauschaler Verbote.</p>
+
+        <h3>Gegenposition und Trennung von Konsens und Spekulation</h3>
+        <p>Yann LeCun widerspricht der Vorstellung einer unmittelbar drohenden Kontrollkrise. TechCrunch berichtete im Oktober 2024 über ein Interview, in dem LeCun die Frage nach einer für die Menschheit bedrohlichen Superintelligenz mit den Worten beantwortete: „You're going to have to pardon my French, but that's complete B.S.“ Dem Bericht zufolge fehlen heutigen Sprachmodellen etwa persistentes Gedächtnis, verlässliche Planung und Verständnis der physischen Welt; neue Ansätze seien nötig. LeCun bestreitet damit nicht, dass Werkzeuge nützlich sind, sondern die These, heutige LLMs führten geradlinig zu AGI oder Kontrollverlust.</p>
+        <p>Belegt ist, dass Modelle mit Werkzeugen und Ausführungsschleifen mehrstufige Aufgaben bearbeiten und ihre Leistung je nach Aufgabe und Gerüst stark schwankt. Umstritten sind Zeitpunkt künftiger Fähigkeiten, die Wahrscheinlichkeit schwerer Fehlsteuerungen und die passende Regulierung. Spekulation beginnt dort, wo aus Benchmarks ein fester Termin für „AGI“ oder aus Herstellerankündigungen eine gesicherte Zukunft abgeleitet wird. Regulatorik, risikobasierte Vorsorge und technologische Zurückhaltung sind verschiedene Antworten auf dieselbe Unsicherheit.</p>
+
+        <h2>Praxis für Entwickler</h2>
+        <p><strong>1. Quotas als Architekturgröße behandeln.</strong> Anbieter wie OpenAI definieren Limits auf Organisations- und Projektebene und nach Modell, etwa in Requests und Token pro Minute. Die Dokumentation empfiehlt, <code>Retry-After</code>-Header auszuwerten, exponentielles Backoff zu nutzen und getrennte Ausgabengrenzen einzurichten. Agentenloops verstärken das Problem: Zwölf Werkzeugschritte sind zwölf Modellaufrufe. Budget pro Aufgabe, maximale Schritte und Abbruchkriterien gehören deshalb in den Code, nicht nur in die Konsole.</p>
+        <p><strong>2. Prompt-Caching stabil entwerfen.</strong> Beide großen Anbieter optimieren die Wiederverwendung identischer Prompt-Präfixe. Stabile Anweisungen, Werkzeugdefinitionen und Referenzmaterial gehören an den Anfang; Zeitstempel, Nutzereingaben und variable Ergebnisse ans Ende. Bei Anthropic folgen Präfixe der Reihenfolge Tools, System und Nachrichten. Cache-Schreiben kann teurer sein als ein einzelner Durchlauf, Cache-Lesen ist im Standardtarif deutlich günstiger; die konkrete Lebensdauer und Mindestlänge hängen vom Modell ab. Entscheidend ist Messen: Implementierungen sollten Cache-Treffer, Kosten und Latenz je Arbeitsablauf auswerten und nicht auf Trefferquoten aus fremden Beispielen vertrauen.</p>
+        <p><strong>3. Agenten begrenzen und prüfbar machen.</strong> Werkzeugzugriff ist ein Sicherheits-, kein bloßer Komfortfeature. Trennen Sie lesende von schreibenden Rechten, verlangen Sie Freigaben für irreversible Aktionen, setzen Sie Sandboxes für Codeausführung ein und protokollieren Sie Eingaben, Werkzeugaufrufe und Ergebnisse. Coding-Agenten brauchen wie menschlicher Code Diff-Reviews, Tests und eine klare Verantwortung für das Ergebnis. Benchmarks wie SWE-bench sind dabei Orientierungshilfen, keine Abnahmeprüfung für die eigene Codebasis.</p>
+
+        <h2>Fazit</h2>
+        <p>Die belegbare Entwicklung ist beträchtlich: Sprachmodelle wurden zu werkzeugnutzenden Systemen mit Agentenschleifen, standardisierten Schnittstellen und ökonomisch relevantem Caching. Die belegbaren Grenzen sind ebenso real: lange Autonomieketten scheitern, Kosten entstehen pro Schritt, und Benchmarkwerte hängen vom Gerüst ab. Die Alignment-Debatte bleibt offen. Sie wird sachlicher, wenn sie belegt von vermutet trennt, Originalzitate von Überschriften unterscheidet und praktische Aufsicht dort verlangt, wo Systeme in der Welt handeln.</p>
+
+        <aside class="related-articles">
+          <h2>Weiterlesen</h2>
+          <p><a href="benchmarks-ki-lesen.html">KI-Benchmarks richtig lesen</a>: Wie SWE-bench und verwandte Benchmarks einzuordnen sind, welche Verzerrungen es gibt und was Leaderboard-Zahlen nicht aussagen.</p>
+        </aside>
+
+        <h2>Quellen</h2>
+        <ol>
+          <li>Yao, S. et al. (2023). <em>ReAct: Synergizing Reasoning and Acting in Language Models</em>. ICLR 2023. <a href="https://arxiv.org/abs/2210.03629" rel="noopener noreferrer">https://arxiv.org/abs/2210.03629</a></li>
+          <li>Jimenez, C. E. et al. (2024). <em>SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</em> ICLR 2024. <a href="https://arxiv.org/abs/2310.06770" rel="noopener noreferrer">https://arxiv.org/abs/2310.06770</a></li>
+          <li>SWE-bench-Team. <em>SWE-bench Verified</em>. <a href="https://www.swebench.com/verified.html" rel="noopener noreferrer">https://www.swebench.com/verified.html</a></li>
+          <li>Anthropic (25.11.2024). <em>Introducing the Model Context Protocol</em>. <a href="https://www.anthropic.com/news/model-context-protocol" rel="noopener noreferrer">https://www.anthropic.com/news/model-context-protocol</a></li>
+          <li>OpenAI (11.03.2025). <em>New tools for building agents</em>. <a href="https://openai.com/index/new-tools-for-building-agents/" rel="noopener noreferrer">https://openai.com/index/new-tools-for-building-agents/</a></li>
+          <li>OpenAI. <em>Prompt caching</em>. <a href="https://developers.openai.com/api/docs/guides/prompt-caching" rel="noopener noreferrer">https://developers.openai.com/api/docs/guides/prompt-caching</a></li>
+          <li>Anthropic. <em>Prompt caching</em>. <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" rel="noopener noreferrer">https://platform.claude.com/docs/en/build-with-claude/prompt-caching</a></li>
+          <li>OpenAI. <em>Rate limits</em>. <a href="https://developers.openai.com/api/docs/guides/rate-limits" rel="noopener noreferrer">https://developers.openai.com/api/docs/guides/rate-limits</a></li>
+          <li>Milmo, D. (27.12.2024). „Godfather of AI“ shortens odds … <em>The Guardian</em>. <a href="https://www.theguardian.com/technology/2024/dec/27/godfather-of-ai-raises-odds-of-the-technology-wiping-out-humanity-over-next-30-years" rel="noopener noreferrer">https://www.theguardian.com/technology/2024/dec/27/godfather-of-ai-raises-odds-of-the-technology-wiping-out-humanity-over-next-30-years</a></li>
+          <li>Amodei, D. (Januar 2026). <em>The Adolescence of Technology</em>. <a href="https://darioamodei.com/essay/the-adolescence-of-technology" rel="noopener noreferrer">https://darioamodei.com/essay/the-adolescence-of-technology</a></li>
+          <li>Ha, A. (12.10.2024). Meta’s Yann LeCun says worries about AI’s existential threat are ‘complete B.S.’ <em>TechCrunch</em>. <a href="https://techcrunch.com/2024/10/12/metas-yann-lecun-says-worries-about-a-i-s-existential-threat-are-complete-b-s/" rel="noopener noreferrer">https://techcrunch.com/2024/10/12/metas-yann-lecun-says-worries-about-a-i-s-existential-threat-are-complete-b-s/</a></li>
+        </ol>
+
+        <p class="source-note"><strong>Stand: Dezember 2026.</strong> Datumsangaben, Zitate und die faire Darstellung von Warnungen und Gegenpositionen sind anhand der Originalquellen zu prüfen.</p>
+        <a class="back-link" href="../index.html?lang=de#beitraege">← Zur Beitragsübersicht</a>
+      </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wb-footer">
+    <div class="wrap wb-footer-inner">
+      <div class="wb-footer-status">HORIZONS.ARCFIELD.STUDIO · EVIDENZBASIERTE BEITRÄGE · DE / EN</div>
+      <nav class="wb-footer-links" aria-label="Rechtliches und Netzwerk">
+        <a href="../index.html?lang=de">Alle Beiträge</a>
+        <a href="https://arcfield.studio/">Arcfield Studio</a>
+        <a href="https://arcfield.studio/impressum.html">Impressum</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../search.js" data-search-index="../data/search-index.json" defer></script>
+<script src="../language.js"></script></body>
+</html>

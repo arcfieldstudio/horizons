@@ -27,7 +27,7 @@
   --surface: #EFF1EE;
   --ink: #0F1722;
   --ink-2: #4B5563;
-  --ink-3: #6B7280;
+  --ink-3: #535D6B;
   --line: rgba(15, 23, 34, 0.09);
   --line-strong: rgba(15, 23, 34, 0.17);
   --card-border: rgba(15, 23, 34, 0.11);
@@ -52,7 +52,7 @@ html[data-theme="dark"] {
   --surface: #1D2530;
   --ink: #F1F5F9;
   --ink-2: #A0AEC0;
-  --ink-3: #718096;
+  --ink-3: #A0AEC0;
   --line: rgba(241, 245, 249, 0.10);
   --line-strong: rgba(241, 245, 249, 0.18);
   --card-border: rgba(241, 245, 249, 0.11);
@@ -601,6 +601,85 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
   background: var(--chip-bg);
 }
 
+/* Living-Article-Metadaten: additive Status-Badges + „Zuletzt geprüft“.
+   Basisstil an .wb-pill angelehnt; Farbpaare mit Textkontrast >= 4,5:1. */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 650;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.status-badge--draft {
+  color: #92400E;
+  background: #FEF3C7;
+  border-color: #92400E;
+}
+
+.status-badge--reviewed {
+  color: #166534;
+  background: #DCFCE7;
+  border-color: #166534;
+}
+
+html[data-theme="dark"] .status-badge--draft {
+  color: #FDE68A;
+  background: #451A03;
+  border-color: #FDE68A;
+}
+
+html[data-theme="dark"] .status-badge--reviewed {
+  color: #BBF7D0;
+  background: #052E16;
+  border-color: #BBF7D0;
+}
+
+.living-meta {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* Verwandte Artikel / Weiterlesen am Artikelende (vor den Quellen). */
+.related-articles {
+  margin: 2rem 0 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.related-articles h2 {
+  margin: 0 0 0.45rem;
+  font-size: 0.95rem;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.related-articles p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.related-articles a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.related-articles a:hover {
+  text-decoration-thickness: 1.5px;
+}
+
 /* =========================== UNIFIED BOTTOM STATUS BAR ==================== */
 .wb-footer {
   border-top: 1px solid var(--line);
@@ -794,3 +873,31 @@ html{scroll-padding-top:140px}
 .nw-af-search .icon-moon{display:none}
 html[data-theme="dark"] .nw-af-search .icon-sun{display:none}
 html[data-theme="dark"] .nw-af-search .icon-moon{display:block}
+
+.instrument {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.6rem;
+  padding:1rem 0; margin:1.5rem 0; border-block:1px solid var(--line-strong);
+  font-size:.92rem; color:var(--ink-2);
+}
+.instrument .mono { font:600 .72rem var(--mono); letter-spacing:.06em; margin-right:.75rem; color:var(--accent) }
+.instrument a { font-weight:620; color:var(--ink); text-underline-offset:.2em }
+.instrument > a { margin-left:auto }
+.instrument [data-stats] { font: .82rem/1.6 var(--mono) }
+.article-body .instrument { display:grid; gap:.25rem }
+.hub-cluster .instrument { background:var(--surface); padding:1.3rem; border-left:3px solid var(--accent) }
+.hub-cluster .instrument a { font-size:1.2rem }
+.hub-card--planned { border-top:1px dashed var(--line-strong); padding-block:1rem }
+.hub-card--planned h3 { font-size:1.15rem }
+@media(max-width:600px){
+  .nw-af-strip .nw-af-nav {display:none}
+  .instrument > a { margin-left:0 }
+  .instrument .mono { display:block; margin-bottom:.35rem }
+  .timeline .comparison {min-width:0;display:block}
+  .timeline caption,.timeline tbody {display:block}
+  .timeline thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .timeline tr {display:grid;grid-template-columns:1fr auto;padding:.85rem;border-top:1px solid var(--line)}
+  .timeline .comparison tr > * {width:auto;padding:0;border:0;background:transparent}
+  .timeline tr th {color:var(--accent);font-variant-numeric:tabular-nums}
+  .timeline tr td:first-of-type {grid-column:1/-1;grid-row:2;margin-top:.4rem}
+  .timeline tr td:last-child {grid-column:2;grid-row:1;color:var(--ink-2)}
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wenn Benchmarks verfallen: Warum OpenAI SWE-bench Verified nicht mehr berichtet — Factual Horizons</title>
+  <meta name="description" content="OpenAI berichtet keine SWE-bench-Verified-Werte mehr. Zwei Gründe, ein Audit-Befund und die Frage, warum ein Standardwert seine Aussagekraft verlieren kann.">
+  <link rel="canonical" href="https://horizons.arcfield.studio/articles/wenn-benchmarks-verfallen.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Wenn Benchmarks verfallen: Warum OpenAI SWE-bench Verified nicht mehr berichtet">
+  <meta property="og:description" content="Tests, die korrekte Lösungen zurückweisen, und Trainingsexposition durch öffentliche Repositories: warum OpenAI SWE-bench Verified nicht mehr berichtet.">
+  <meta property="og:url" content="https://horizons.arcfield.studio/articles/wenn-benchmarks-verfallen.html">
+  <meta name="color-scheme" content="light dark">
+  <script src="../theme.js"></script>
+  <link rel="preload" href="../assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../assets/survey-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="../instrument.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+<div class="nw-af-strip">
+<a class="nw-af-brand" href="https://arcfield.studio/"><img src="../assets/arcfield-logo.svg" width="22" height="22" alt="" aria-hidden="true"><span class="nw-af-brand-text"><span>HORIZONS</span><span>JOURNAL</span></span></a>
+<nav class="nw-af-nav" aria-label="Main navigation"><a href="https://arcfield.studio/">Overview</a><a href="https://arcfield.studio/tools/" class="nw-hide-s">Tools</a><a href="https://arcfield.studio/works/" class="nw-hide-s">Projects</a><a href="https://horizons.arcfield.studio/" aria-current="page">Horizons</a></nav>
+<span class="nw-af-tools"><button type="button" class="nw-af-search" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><button type="button" class="nw-af-search" data-search-open aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button><select class="nw-af-lang" aria-label="Choose language"><option value="en">English</option><option value="de">Deutsch</option></select></span>
+</div>
+
+
+  <main id="main" class="article-wrap">
+    <div class="article-sheet">
+      <header class="article-header">
+        <div class="story-meta">
+          <span class="wb-pill">Analyse</span>
+          <span class="wb-pill status-badge status-badge--reviewed">Geprüft</span>
+          <time datetime="2026-12">Dezember 2026</time>
+          <span class="living-meta">Zuletzt geprüft: <time datetime="2026-12-14">14. Dezember 2026</time></span>
+        </div>
+        <h1>Wenn Benchmarks verfallen: Warum OpenAI SWE-bench Verified nicht mehr berichtet</h1>
+        <p class="standfirst">OpenAI meldet keine SWE-bench-Verified-Werte mehr und empfiehlt anderen Entwicklern, dasselbe zu tun. Der Grund ist nicht ein einzelner schlechter Wert, sondern ein doppelter Befund: Tests weisen auch funktional korrekte Lösungen zurück – und Modelle waren auf Aufgaben und Lösungen aus öffentlichen Repositories trainiert worden.</p>
+      </header>
+
+      <div class="article-layout">
+      <article class="article-body">
+        <h2>Was aus den 500 Aufgaben wurde</h2>
+        <p>SWE-bench Verified war zeitweise genau die Art von Zahl, auf die sich die Debatte über Coding-Modelle stützen konnte: ein Wert, den viele Entwickler berichteten und den viele Leserinnen und Leser als Standardmetrik für Softwareaufgaben verstanden. Eingeführt wurde die geprüfte Auswahl im August 2024. Aus 1.699 geprüften Problemen wählte das Team 500 aus. Diese Zahl – 500 Aufgaben – gab dem Benchmark sein Profil: überschaubarer als die Ausgangsmenge, kuratiert und deshalb leichter zu zitieren als ein Rohsatz.</p>
+        <p>Am 23. Februar 2026 erklärte OpenAI, warum das Unternehmen SWE-bench Verified nicht mehr auswertet und die Ergebnisse seither nicht mehr berichtet. Zugleich empfiehlt OpenAI anderen Entwicklern, keine Verified-Werte mehr zu berichten. Die Aussage ist eng zu lesen: Sie betrifft die Berichterstattung durch OpenAI, nicht eine Abschaltung des Benchmarks als solchen, und sie nennt kein internes Entscheidungsdatum.</p>
+        <p>Interessant ist der Fall, weil er einen Mechanismus sichtbar macht, der in <a href="benchmarks-ki-lesen.html">Benchmark-Debatten</a> sonst abstrakt bleibt: Ein Test kann seine Aussagekraft verlieren, ohne dass seine besten Modelle schlechter geworden wären. Zwei Gründe nennt OpenAI. Erstens weisen die Tests funktional korrekte Lösungen zurück. Zweitens wurden Modelle auf Aufgaben und Lösungen trainiert – eine Kontamination über die öffentlichen Quell-Repositories.</p>
+
+        <h2>Was das Audit der 138 Aufgaben zeigt</h2>
+        <p>Der erste Grund ist ein Qualitätsproblem des Messinstruments. Wenn ein Test eine Lösung ablehnt, obwohl sie funktional korrekt ist, bestraft der Benchmark nicht die Fähigkeit, sondern die Abweichung vom erwarteten Weg. Ein niedriger Wert kann dann bedeuten, dass ein Modell die Aufgabe falsch löste – oder dass Beschreibung und Test enger waren als die Aufgabe selbst. Umgekehrt kann ein Modell Punkte verlieren, weil sein Vorgehen von der Referenzlösung abweicht, ohne an der geforderten Funktionalität zu scheitern.</p>
+        <p>OpenAI hat diesen Verdacht in einem Audit geprüft. Untersucht wurden 138 Probleme, die das Modell o3 in 64 Läufen nicht konsistent lösen konnte. Jedes dieser Probleme wurde von mindestens sechs erfahrenen Ingenieuren geprüft und anschließend erneut bewertet.</p>
+        <p>Der Befund: Bei mindestens 59,4 Prozent dieser 138 Probleme – also bei 59,4 Prozent der auditierten Auswahl – gab es materielle Probleme in Tests oder Beschreibung. Aufgeschlüsselt nennt OpenAI 35,5 Prozent in der Kategorie „narrow“, 18,8 Prozent in der Kategorie „wide“ und 5,1 Prozent sonstige Probleme.</p>
+        <p>Diese Zahlen beschreiben die auditierte Auswahl, nicht den gesamten Benchmark. Gerade deshalb sind sie stark: Sie zeigen nicht, dass 59,4 Prozent aller 500 Aufgaben fehlerhaft wären. Sie zeigen, dass gerade dort, wo ein starkes Modell wiederholt an Aufgaben scheiterte, sehr häufig die Aufgabe selbst zum Problem wurde. Wer einen Wert auf SWE-bench Verified liest, muss deshalb fragen, ob er eine Modellleistung misst – oder die Enge eines Tests, der korrekte Lösungen nicht als korrekt durchließ.</p>
+        <p>Eine eigene Beobachtung, datiert auf den 14. Dezember 2026: Auf <a href="https://www.swebench.com/verified.html" rel="noopener noreferrer">swebench.com/verified.html</a> steht kein Hinweis darauf, dass OpenAI die Berichterstattung eingestellt hat. Das ist ein Negativbefund dieser Prüfung. Er ist relevant, weil die Seite weiter als Bezugsgröße auffindbar ist, während ein prominenter Nutzer die Metrik nicht mehr führt.</p>
+
+        <h2>Kontamination: wenn die Aufgabe schon gesehen wurde</h2>
+        <p>Der zweite Grund betrifft nicht die Fairness der Tests, sondern die Unabhängigkeit der Messung. SWE-bench-Aufgaben stammen aus offenen Quellen. Wenn Modelle auf öffentliche Repositories trainiert wurden, können Aufgabenstellungen und Lösungen aus denselben Quellen in den Trainingsdaten vorgekommen sein. Dann misst ein hoher Wert nicht mehr allein das Lösen einer neuen Aufgabe, sondern möglicherweise auch das Wiedererkennen einer bereits gesehenen Aufgabe oder Lösung.</p>
+        <p>Genau diesen Befund berichtet OpenAI zu den Gold-Patches, also zu den Referenzlösungen der Aufgaben: Alle getesteten Frontier-Modelle konnten teils den originalen Gold-Patch beziehungsweise Problemdetails reproduzieren. Das Wort „teils“ ist hier wichtig. Es geht nicht um den Nachweis einer vollständigen, wörtlichen Übernahme durch jedes Modell. Es geht um den Hinweis auf Trainingsexposition: Teile dessen, was der Benchmark eigentlich als unbekannte Lösung voraussetzt, waren nicht unbekannt.</p>
+        <p>OpenAI nennt keine Gesamt-Kontaminationsquote für SWE-bench Verified. Eine solche Zahl existiert in der Quelle nicht, und sie sollte aus den Einzelbelegen nicht nachträglich konstruiert werden. Belastbar sind die berichteten Einzelbefunde: reproduzierbare Gold-Patch-Teile bei allen getesteten Frontier-Modellen und ein zusätzlicher Befund aus dem Red-Teaming.</p>
+        <p>Dort sondierte GPT-5 in über 15 Turns Systeme wie GPT-5.2-Chat, Claude Opus 4.5 und Gemini 3 Flash Preview. GPT-5.2 löste dabei 31 Aufgaben, die zuvor als nahezu unlösbar eingestuft worden waren. Auch das ist kein Freibrief für eine pauschale Prozentangabe. Es stützt die Skepsis: Wenn kaum lösbar wirkende Aufgaben unter anderer Befragung lösbar wurden, spielen Aufgabendesign, Teststrenge und Bekanntheit offenbar stärker in den Wert hinein, als eine Prozentzahl vermuten lässt.</p>
+
+        <h2>Welche Alternativen bleiben?</h2>
+        <p>Die Empfehlung von OpenAI für die eigene Berichterstattung lautet, SWE-bench Pro anstelle von SWE-bench Verified zu berichten, und zwar den öffentlichen Split („public split“). OpenAI begründet das damit, dass Kontamination dort nach den eigenen Prüfungen seltener und weniger schwer sei und dass dort kein vollständiger, wörtlicher Gold-Patch vorliege. Das ist eine relative Aussage innerhalb der OpenAI-Prüfung, keine Garantie, dass ein anderer Benchmark frei von jedem Trainingseinfluss wäre.</p>
+        <p>Langfristig empfiehlt OpenAI originäre, private Benchmarks. Wer Aufgaben selbst schafft und nicht veröffentlicht, verringert die Wahrscheinlichkeit, dass Lösungen aus öffentlichen Quellen in Trainingsdaten gelangen. Zugleich lassen sich private Benchmarks von außen schwerer prüfen. Der Wechsel löst also ein Problem und erzeugt ein anderes: Die Frage nach Protokoll, Auswahl und Zugangsregeln bleibt.</p>
+        <p>Für die Praxis folgt daraus keine einfache Ersatzzahl, sondern eine Leseanweisung: Ältere Verified-Werte sind nicht automatisch wertlos, aber unter den beschriebenen Bedingungen entstanden. Vergleiche auf ihrer Grundlage müssen die zwei Einwände mitführen – mögliche Zurückweisung korrekter Lösungen durch enge Tests und mögliche Trainingsexposition durch öffentliche Quellen.</p>
+
+        <h2>Fazit</h2>
+        <p>Wer zwei Coding-Modelle vergleicht, sollte drei Fragen stellen. Waren die Aufgaben für beide Modelle neu? Akzeptierten die Tests auch andere korrekte Lösungen? Und liefen beide Modelle unter denselben Bedingungen? Fehlen diese Angaben, bleibt offen, was der Abstand auf dem Leaderboard tatsächlich misst.</p>
+
+        <aside class="related-articles">
+          <h2>Weiterlesen</h2>
+          <p><a href="benchmarks-ki-lesen.html">KI-Benchmarks richtig lesen: Warum eine Prozentzahl keine Fähigkeit ist</a>: Drei Benchmark-Familien beantworten drei verschiedene Fragen – wie Leaderboards kritisch zu lesen sind.</p>
+          <p><a href="ki-agenten-alignment.html">Agenten, Coding-Assistenten und die Tempo-Debatte</a>: Wie Werkzeugschleifen und Agentensysteme arbeiten – und warum ihre Ergebnisse vom Gerüst abhängen.</p>
+        </aside>
+
+        <aside class="instrument"><div><span class="mono">DATEN · INSTRUMENT</span> <a href="https://arcfield.studio/benchmark/">Benchmark-Atlas ↗</a></div><span data-stats></span></aside>
+
+        <h2>Quellen</h2>
+        <ol>
+          <li>OpenAI, <em>Why We No Longer Evaluate SWE-bench Verified</em>, 23. Februar 2026. <a href="https://openai.com/en/index/why-we-no-longer-evaluate-swe-bench-verified" rel="noopener noreferrer">https://openai.com/en/index/why-we-no-longer-evaluate-swe-bench-verified</a></li>
+          <li>SWE-bench Team, <em>SWE-bench Verified</em> (offizielle Seite; eigene Beobachtung vom 14. Dezember 2026: kein Hinweis auf die Einstellung der OpenAI-Berichterstattung). <a href="https://www.swebench.com/verified.html" rel="noopener noreferrer">https://www.swebench.com/verified.html</a></li>
+        </ol>
+
+        <p class="source-note">Stand: Dezember 2026.</p>
+        <a class="back-link" href="../index.html?lang=de#beitraege">← Zur Beitragsübersicht</a>
+      </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wb-footer">
+    <div class="wrap wb-footer-inner">
+      <div class="wb-footer-status">HORIZONS.ARCFIELD.STUDIO · EVIDENZBASIERTE BEITRÄGE · DE / EN</div>
+      <nav class="wb-footer-links" aria-label="Rechtliches und Netzwerk">
+        <a href="../index.html?lang=de">Alle Beiträge</a>
+        <a href="https://arcfield.studio/">Arcfield Studio</a>
+        <a href="https://arcfield.studio/impressum.html">Impressum</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../search.js" data-search-index="../data/search-index.json" defer></script>
+<script src="../language.js"></script></body>
+</html>

@@ -2,8 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://horizons.arcfield.studio/</loc></url>
   <url><loc>https://horizons.arcfield.studio/index-en.html</loc></url>
-  <url><loc>https://horizons.arcfield.studio/articles/krise-oder-kosmos.html</loc></url>
-  <url><loc>https://horizons.arcfield.studio/articles/crisis-or-cosmos.html</loc></url>
-  <url><loc>https://horizons.arcfield.studio/articles/zwischen-utopie-und-kontrollstaat.html</loc></url>
-  <url><loc>https://horizons.arcfield.studio/articles/between-utopia-and-control-state.html</loc></url>
+  <url><loc>https://horizons.arcfield.studio/articles/krise-oder-kosmos.html</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://horizons.arcfield.studio/articles/crisis-or-cosmos.html</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://horizons.arcfield.studio/articles/zwischen-utopie-und-kontrollstaat.html</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://horizons.arcfield.studio/articles/between-utopia-and-control-state.html</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://horizons.arcfield.studio/articles/benchmarks-ki-lesen.html</loc></url>
+  <url><loc>https://horizons.arcfield.studio/articles/ki-agenten-alignment.html</loc></url>
+  <url><loc>https://horizons.arcfield.studio/articles/space-mars-mond-infrastruktur.html</loc></url>
+  <url><loc>https://horizons.arcfield.studio/articles/arcfield-stand-dezember-2026.html</loc></url>
+  <url><loc>https://horizons.arcfield.studio/frontier-ai/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://horizons.arcfield.studio/articles/wenn-benchmarks-verfallen.html</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://horizons.arcfield.studio/articles/eu-ai-act-living-timeline.html</loc><lastmod>2026-12</lastmod></url>
 </urlset>
